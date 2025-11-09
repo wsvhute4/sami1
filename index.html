@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>السبحات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <h1>السبحات</h1>
+        <p class="sub">ذوق.. إيمان.. وفن</p>
+      </div>
+      <nav class="nav">
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">الرئيسية</a></li>
+          <li class="dropdown">
+            <a href="#">أنواع السبحات ▼</a>
+            <ul class="dropdown-menu">
+              <li><a href="wood.html">سبحة خشبية</a></li>
+              <li><a href="agate.html">سبحة العقيق</a></li>
+              <li><a href="glass.html">سبحة الزجاج</a></li>
+              <li><a href="digital.html">سبحة إلكترونية</a></li>
+            </ul>
+          </li>
+          <li><a href="#materials">المواد</a></li>
+          <li><a href="#manufacturing">طريقة التصنيع</a></li>
+          <li><a href="#gallery">المعرض</a></li>
+          <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="section hero">
+      <div class="container">
+        <h2>مرحبًا بك في عالم السبحات</h2>
+        <p>حيث يلتقي الإيمان بالأناقة، والحرفة بالجمال.</p>
+        <a href="#types" class="btn">اكتشف الآن</a>
+      </div>
+    </section>
+    <section id="types" class="section">
+      <div class="container">
+        <h2>أنواع السبحات</h2>
+        <div class="card-grid">
+          <div class="card"><h4>سبحة خشبية</h4><p>تصميم طبيعي ودافئ مناسب للاستخدام اليومي.</p></div>
+          <div class="card"><h4>سبحة العقيق</h4><p>من الأحجار الفاخرة.. تضيف لمسة أناقة.</p></div>
+          <div class="card"><h4>سبحة الزجاج</h4><p>ألوان زاهية وتصاميم حديثة تناسب الجميع.</p></div>
+          <div class="card"><h4>سبحة إلكترونية</h4><p>تصميم عصري بعدّاد رقمي لحساب التسبيح.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="materials" class="section alt">
+      <div class="container">
+        <h2>المواد المستخدمة</h2>
+        <ul class="materials-list">
+          <li><strong>الخشب:</strong> مثل الساج والجوز والورد.</li>
+          <li><strong>الأحجار:</strong> العقيق والياقوت الصناعي.</li>
+          <li><strong>الزجاج:</strong> خرز شفاف وملون.</li>
+          <li><strong>الخيوط:</strong> نايلون أو سلك معدني متين.</li>
+        </ul>
+      </div>
+    </section>
+    <section id="manufacturing" class="section">
+      <div class="container">
+        <h2>طريقة التصنيع</h2>
+        <ol class="steps">
+          <li>اختيار المواد والخيوط المناسبة.</li>
+          <li>تلميع الخرز وإزالة العيوب.</li>
+          <li>ثقب وتمرير الخيط بعناية.</li>
+          <li>تشطيب السبحة وإضافة الزينة.</li>
+          <li>الفحص النهائي والتغليف.</li>
+        </ol>
+      </div>
+    </section>
+    <section id="gallery" class="section alt">
+      <div class="container">
+        <h2>معرض الصور</h2>
+        <p>اضغط على الصورة للتكبير</p>
+        <div class="gallery-grid">
+          <img src="aq.jpg" alt="سبحة خشبية" class="gallery-item">
+          <img src="sa.jpg" alt="سبحة زجاجية" class="gallery-item">
+          <img src="saa.jpg" alt="سبحة عقيق" class="gallery-item">
+          <img src="sz.jpg" alt="سبحة إلكترونية" class="gallery-item">
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>تواصل معنا</h2>
+        <p class="lead">سامي المطيري — <a href="tel:0500713979">0500713979</a></p>
+        <form id="contactForm" onsubmit="return submitForm(event)">
+          <label>الاسم</label>
+          <input type="text" id="name" placeholder="اسمك" required>
+          <label>الرسالة</label>
+          <textarea id="message" placeholder="اكتب رسالتك هنا..." required></textarea>
+          <button type="submit" class="btn">إرسال</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div class="lightbox" id="lightbox">
+    <button id="closeLightbox">×</button>
+    <img id="lightboxImage" src="" alt="">
+  </div>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© جميع الحقوق محفوظة — السبحات</div>
+      <div>سامي المطيري — <a href="tel:0500713979">0500713979</a></div>
+    </div>
+  </footer>
+  <script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = link.getAttribute('href');
+      if (target.startsWith('#')) {
+        e.preventDefault();
+        document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
+        navLinks.classList.remove('open');
+      }
+    });
+  });
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImage');
+  const closeBtn = document.getElementById('closeLightbox');
+  galleryItems.forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.style.display = 'flex';
+    });
+  });
+  closeBtn.addEventListener('click', () => lightbox.style.display = 'none');
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.style.display = 'none'; });
+  function submitForm(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    alert(شكرًا ${name}! تم استلام رسالتك بنجاح (تجريبي).);
+    e.target.reset();
+  }
+  </script>
+</body>
+</html>
